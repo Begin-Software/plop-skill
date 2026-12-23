@@ -12,8 +12,6 @@ curl -sS https://plop.so/api/claim -H "Authorization: Bearer $TOKEN" -d '{"usern
 
 ## Add a custom domain
 
-In private beta. If the response says custom domains are not enabled for this account, tell the user and use their plop subdomain instead.
-
 $5/month per domain. Run the same command again to recheck a domain that isn't working.
 
 ```bash
