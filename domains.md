@@ -4,7 +4,7 @@ Set `TOKEN` in the same command as each `curl`, as in SKILL.md.
 
 ## Claim a subdomain
 
-Free, and needed before the first upload. Every file the user uploads goes on `myname.plop.so`. 3 to 30 lowercase letters, numbers or hyphens.
+Free, and needed before the first upload. Every file the user uploads can be opened on `myname.plop.so`. 3 to 30 lowercase letters, numbers or hyphens.
 
 ```bash
 curl -sS https://plop.so/api/claim -H "Authorization: Bearer $TOKEN" -d '{"username":"myname"}'
@@ -31,9 +31,17 @@ curl -sS https://plop.so/api/domains -H "Authorization: Bearer $TOKEN"
 
 `inactive` means the domain isn't set up, usually because its subscription ended. Adding it again brings back its links.
 
+## Pick the default domain
+
+New plops get links on the user's default domain, which is their plop.so subdomain unless they change it. A custom domain has to be `active` first. Links already shared keep working. List shows the current one as `defaultHostname`.
+
+```bash
+curl -sS https://plop.so/api/domains/default -H "Authorization: Bearer $TOKEN" -d '{"hostname":"example.com"}'
+```
+
 ## Remove a custom domain
 
-This ends its subscription right away with no refund, and deletes the named links on it. Confirm with the user first. The plops stay at their `username.plop.so` URLs.
+This ends its subscription right away with no refund, and every link on it stops working. Confirm with the user first. The plops stay at their `username.plop.so` URLs.
 
 ```bash
 curl -sS -X DELETE https://plop.so/api/domains -H "Authorization: Bearer $TOKEN" -d '{"hostname":"example.com"}'
