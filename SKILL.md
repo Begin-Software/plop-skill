@@ -38,9 +38,15 @@ curl -s -X POST https://plop.so/upload \
   -F "alias=ccar.se/optional-path"
 ```
 
-`alias` is optional. Response JSON: `id`, `url`, optionally `alias_url`. Alias formats: `/path` (user's subdomain), `domain.com/path`, `sub.plop.so/path`. Re-uploading to same alias replaces it.
+`alias` is optional. Every upload gets a random permanent URL, returned as `url`. To also give it a name, pass `/path` (user's subdomain), `domain.com/path`, or `sub.plop.so/path`, returned as `alias_url`.
+
+## Update
+
+Upload with `alias` set to the plop's URL, random (`https://plop.so/q7x2m4k9p1`) or named. The URL stays the same and serves the new version. When revising something you already uploaded, update it instead of making a new plop.
+
+Response JSON: `id`, `version`, `url`, `version_url`, and `alias_url` if named. Any URL plus `@N` serves version N, e.g. `https://plop.so/q7x2m4k9p1@1`.
 
 ## Other operations (read the relevant file when needed)
 
 - **claim.md** — Claim a username subdomain (username.plop.so)
-- **domains.md** — List, add, remove custom domains
+- **domains.md** — List, add, recheck, remove custom domains
