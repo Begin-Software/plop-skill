@@ -1,52 +1,65 @@
 ---
 name: plop-upload
-description: Upload files to plop.so and get public (but unguessable) URLs. Use when sharing files, uploading to plop, or getting a public link.
+description: Uploads a file to plop.so and returns a public link, or updates a file already there without changing its link. Use when the user wants to share, publish, host or get a link to a file such as an HTML mockup, report, screenshot, PDF or video, even if they don't mention plop. Also use to revise, list or delete earlier plops, and to set up a plop subdomain or custom domain.
+compatibility: Needs curl, jq and internet access.
 ---
 
-# Plop API
+# Plop
 
-All endpoints require `Authorization: Bearer $TOKEN`. Get token: `TOKEN=$(jq -r '.access_token' ~/.plop/config.json)`
-
-## Login (if no token or expired)
-
-1. Request device code:
-
-```bash
-curl -s -X POST https://plop.so/api/auth/device/code \
-  -H "Content-Type: application/json" \
-  -d '{"client_id":"plop-cli","scope":"openid"}'
-```
-
-Response has `verification_uri_complete`, `user_code`, `device_code`, and `interval`.
-
-2. Open `verification_uri_complete` in the user's browser with `open` (macOS) or `xdg-open` (Linux). Then poll for token:
-
-```bash
-curl -s -X POST https://plop.so/api/auth/device/token \
-  -H "Content-Type: application/json" \
-  -d '{"client_id":"plop-cli","grant_type":"urn:ietf:params:oauth:grant-type:device_code","device_code":"DEVICE_CODE"}'
-```
-
-Poll every `interval` seconds until response has `access_token` or `token`. Save to `~/.plop/config.json` as `{"access_token":"...","expires_at":...}`.
+Anyone with the link can open a plop. If the file holds secrets or private data, ask the user before uploading it.
 
 ## Upload
 
 ```bash
-curl -s -X POST https://plop.so/upload \
-  -H "Authorization: Bearer $TOKEN" \
-  -F "file=@path/to/file" \
-  -F "alias=ccar.se/optional-path"
+TOKEN=$(jq -r .access_token ~/.plop/config.json)
+curl -sS https://plop.so/upload -H "Authorization: Bearer $TOKEN" -F "file=@report.html"
 ```
 
-`alias` is optional. Every upload gets a random permanent URL, returned as `url`. To also give it a name, pass `/path` (user's subdomain), `domain.com/path`, or `sub.plop.so/path`, returned as `alias_url`.
+Give the user `url` from the response. It never changes.
+
+Set `TOKEN` in the same command as `curl`, since shell variables often don't last between commands.
+
+If the token file is missing or the response is `Unauthorized`, run `bash scripts/login.sh` from this skill's folder, then retry. It opens a browser page and waits for the user to approve, so tell them first. It can take minutes, so run it in the background if your commands time out.
 
 ## Update
 
-Upload with `alias` set to the plop's URL, random (`https://plop.so/q7x2m4k9p1`) or named. The URL stays the same and serves the new version. When revising something you already uploaded, update it instead of making a new plop.
+To change something already uploaded, add its full URL as `alias`. The link stays the same and shows the new version.
 
-Response JSON: `id`, `version`, `url`, `version_url`, and `alias_url` if named. Any URL plus `@N` serves version N, e.g. `https://plop.so/q7x2m4k9p1@1`.
+```bash
+TOKEN=$(jq -r .access_token ~/.plop/config.json)
+curl -sS https://plop.so/upload -H "Authorization: Bearer $TOKEN" -F "file=@report.html" -F "alias=https://plop.so/q7x2m4k9p1"
+```
 
-## Other operations (read the relevant file when needed)
+Do this whenever you revise a file you uploaded. Upload without `alias` only for a separate file. If you don't have the URL, find it in the list below.
 
-- **claim.md** — Claim a username subdomain (username.plop.so)
-- **domains.md** — List, add, recheck, remove custom domains
+Old versions stay public at the URL plus `@1`, `@2` and so on. To take something back, delete the plop.
+
+## Named links
+
+Only when the user asks for a readable link, set `alias` to `/path` for their plop subdomain, or `example.com/path` for their own domain. Give them `alias_url` from the response. If a plop is already at that name, this updates it.
+
+To claim a subdomain, or to add, check or remove a custom domain, read [domains.md](domains.md).
+
+## List and delete
+
+```bash
+TOKEN=$(jq -r .access_token ~/.plop/config.json)
+curl -sS https://plop.so/api/plops -H "Authorization: Bearer $TOKEN" | jq -r '.plops[] | "\(.url) v\(.version) \(.filename)"'
+curl -sS -X DELETE https://plop.so/plop/q7x2m4k9p1 -H "Authorization: Bearer $TOKEN"
+```
+
+Deleting removes every version and can't be undone. Confirm with the user first.
+
+## HTML pages
+
+Plop blocks some things that work when you open the file locally, and the page shows no error:
+
+- Scripts, stylesheets and fonts from other sites, including CDNs and Google Fonts. Put scripts and CSS inline.
+- Fonts embedded as `data:` URLs. Use system fonts, or upload the font file to plop and load it with `url(/ID.woff2)`, where ID is the end of its plop.so URL.
+- `fetch` to other sites, iframes of other sites, `eval` and web workers made from blobs.
+
+After uploading, open the page in a browser if you can, since these only fail once it's on plop.
+
+Images, video and audio work from any `https:` or `data:` URL. Relative links to local files don't work, because each upload is a single file.
+
+Add `.md` to an HTML plop's plop.so URL to read it as Markdown, or `.html` to a Markdown plop's to show it as a page.

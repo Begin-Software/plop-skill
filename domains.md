@@ -1,26 +1,40 @@
-# Domains
+# Subdomains and custom domains
+
+Set `TOKEN` in the same command as each `curl`, as in SKILL.md.
+
+## Claim a subdomain
+
+Free. Creates `myname.plop.so`. 3 to 30 lowercase letters, numbers or hyphens.
 
 ```bash
-# List
-curl -s https://plop.so/api/domains -H "Authorization: Bearer $TOKEN"
-
-# Add ($5/month). Adding one again makes Cloudflare recheck it.
-curl -s -X POST https://plop.so/api/domains \
-  -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"hostname":"example.com"}'
-
-# Remove
-curl -s -X DELETE https://plop.so/api/domains \
-  -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"hostname":"example.com"}'
+curl -sS https://plop.so/api/claim -H "Authorization: Bearer $TOKEN" -d '{"username":"myname"}'
 ```
 
-If the domain is not paid for, Add returns only `checkout_url`. Give the user that link. After they pay, the domain shows up in List by itself.
+## Add a custom domain
 
-Otherwise Add and List return each domain's `status`, plus the one DNS `record` it needs (a CNAME to plop.so). If the user's DNS is on Cloudflare, the record must be DNS only. The domain goes live by itself once the record is visible, and `errors` says what is still wrong. A root domain like example.com only works if the DNS provider allows a CNAME there. Cloudflare does.
+$5/month per domain. Run the same command again to recheck a domain that isn't working.
 
-An `inactive` domain is not set up, usually because its subscription ended. Add it again to bring it back with its aliases.
+```bash
+curl -sS https://plop.so/api/domains -H "Authorization: Bearer $TOKEN" -d '{"hostname":"example.com"}'
+```
 
-Removing a domain ends its subscription right away, with no refund, and deletes the aliases on it. Confirm with the user first. The plops stay at their plop.so URLs.
+1. If the response has `checkout_url`, the domain isn't paid for. Give the user the link and let them pay.
+2. After they pay, run the command again. It returns the DNS `record` to add, a CNAME to `plop.so`.
+3. Have the user add the record. On Cloudflare it must be DNS only. A root domain like `example.com` needs a DNS provider that allows a CNAME there, as Cloudflare does.
+4. List domains until `status` is `active`. `errors` says what is still wrong. They can be left over from before the DNS change, so recheck before acting on them.
+
+## List domains
+
+```bash
+curl -sS https://plop.so/api/domains -H "Authorization: Bearer $TOKEN"
+```
+
+`inactive` means the domain isn't set up, usually because its subscription ended. Adding it again brings back its links.
+
+## Remove a custom domain
+
+This ends its subscription right away with no refund, and deletes the named links on it. Confirm with the user first. The plops stay at their plop.so URLs.
+
+```bash
+curl -sS -X DELETE https://plop.so/api/domains -H "Authorization: Bearer $TOKEN" -d '{"hostname":"example.com"}'
+```
