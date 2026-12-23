@@ -34,7 +34,9 @@ curl -sS https://plop.so/upload -H "Authorization: Bearer $TOKEN" -F "file=@repo
 
 Do this whenever you revise a file you uploaded. Upload without `alias` only for a separate file. If you don't have the URL, find it in the list below.
 
-Old versions stay public at the URL plus `@1`, `@2` and so on. To take something back, delete the plop.
+Each version also has its own random link, `version_url` in the response. Nobody can get to old versions from the plop's URL, but anyone who has a version's link can still open it. Share one only if the user asks for a link that never updates.
+
+To find or take back an old version, see below.
 
 ## Named links
 
@@ -50,7 +52,9 @@ curl -sS https://plop.so/api/plops -H "Authorization: Bearer $TOKEN" | jq -r '.p
 curl -sS -X DELETE https://plop.so/plop/q7x2m4k9p1 -H "Authorization: Bearer $TOKEN"
 ```
 
-Deleting removes every version and can't be undone. Confirm with the user first.
+Each plop in the list has `versions`, newest first, each with its own `url`. To delete one version, use the ID at the end of that `url` in place of the plop's ID.
+
+Deleting a plop removes every version. Neither kind of delete can be undone, so confirm with the user first.
 
 ## HTML pages
 
