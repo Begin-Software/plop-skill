@@ -15,7 +15,7 @@ TOKEN=$(jq -r .access_token ~/.plop/config.json)
 curl -sS https://plop.so/upload -H "Authorization: Bearer $TOKEN" -F "file=@report.html"
 ```
 
-Give the user `url` from the response, like `https://username.plop.so/q7x2m4k9p1`. It never changes. The user's plop username is part of it.
+Give the user `url` from the response, like `https://username.plop.so/q7x2m4k9p1`. It never changes. It uses the user's default domain.
 
 Set `TOKEN` in the same command as `curl`, since shell variables often don't last between commands.
 
@@ -40,7 +40,7 @@ Old versions stay public at the URL plus `@1`, `@2` and so on. To take something
 
 Only when the user asks for a readable link, set `alias` to `/path` for their plop subdomain, or `example.com/path` for their own domain. Give them `alias_url` from the response. If a plop is already at that name, this updates it.
 
-To claim a subdomain, or to add, check or remove a custom domain, read [domains.md](domains.md).
+To claim a subdomain, or to add, check, remove or make default a custom domain, read [domains.md](domains.md).
 
 ## List and delete
 
