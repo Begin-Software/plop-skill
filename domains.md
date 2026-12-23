@@ -4,7 +4,7 @@ Set `TOKEN` in the same command as each `curl`, as in SKILL.md.
 
 ## Claim a subdomain
 
-Free. Creates `myname.plop.so`. 3 to 30 lowercase letters, numbers or hyphens.
+Free, and needed before the first upload. Every file the user uploads goes on `myname.plop.so`. 3 to 30 lowercase letters, numbers or hyphens.
 
 ```bash
 curl -sS https://plop.so/api/claim -H "Authorization: Bearer $TOKEN" -d '{"username":"myname"}'
@@ -33,7 +33,7 @@ curl -sS https://plop.so/api/domains -H "Authorization: Bearer $TOKEN"
 
 ## Remove a custom domain
 
-This ends its subscription right away with no refund, and deletes the named links on it. Confirm with the user first. The plops stay at their plop.so URLs.
+This ends its subscription right away with no refund, and deletes the named links on it. Confirm with the user first. The plops stay at their `username.plop.so` URLs.
 
 ```bash
 curl -sS -X DELETE https://plop.so/api/domains -H "Authorization: Bearer $TOKEN" -d '{"hostname":"example.com"}'

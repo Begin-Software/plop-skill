@@ -15,11 +15,13 @@ TOKEN=$(jq -r .access_token ~/.plop/config.json)
 curl -sS https://plop.so/upload -H "Authorization: Bearer $TOKEN" -F "file=@report.html"
 ```
 
-Give the user `url` from the response. It never changes.
+Give the user `url` from the response, like `https://username.plop.so/q7x2m4k9p1`. It never changes. The user's plop username is part of it.
 
 Set `TOKEN` in the same command as `curl`, since shell variables often don't last between commands.
 
 If the token file is missing or the response is `Unauthorized`, run `bash scripts/login.sh` from this skill's folder, then retry. It opens a browser page and waits for the user to approve, so tell them first. It can take minutes, so run it in the background if your commands time out.
+
+If the response says to pick a username first, ask the user for one and claim it as shown in [domains.md](domains.md), then retry. It can't be changed later.
 
 ## Update
 
@@ -27,7 +29,7 @@ To change something already uploaded, add its full URL as `alias`. The link stay
 
 ```bash
 TOKEN=$(jq -r .access_token ~/.plop/config.json)
-curl -sS https://plop.so/upload -H "Authorization: Bearer $TOKEN" -F "file=@report.html" -F "alias=https://plop.so/q7x2m4k9p1"
+curl -sS https://plop.so/upload -H "Authorization: Bearer $TOKEN" -F "file=@report.html" -F "alias=https://username.plop.so/q7x2m4k9p1"
 ```
 
 Do this whenever you revise a file you uploaded. Upload without `alias` only for a separate file. If you don't have the URL, find it in the list below.
@@ -55,11 +57,11 @@ Deleting removes every version and can't be undone. Confirm with the user first.
 Plop blocks some things that work when you open the file locally, and the page shows no error:
 
 - Scripts, stylesheets and fonts from other sites, including CDNs and Google Fonts. Put scripts and CSS inline.
-- Fonts embedded as `data:` URLs. Use system fonts, or upload the font file to plop and load it with `url(/ID.woff2)`, where ID is the end of its plop.so URL.
+- Fonts embedded as `data:` URLs. Use system fonts, or upload the font file to plop and load it with `url(/ID.woff2)`, where ID is the end of its URL.
 - `fetch` to other sites, iframes of other sites, `eval` and web workers made from blobs.
 
 After uploading, open the page in a browser if you can, since these only fail once it's on plop.
 
 Images, video and audio work from any `https:` or `data:` URL. Relative links to local files don't work, because each upload is a single file.
 
-Add `.md` to an HTML plop's plop.so URL to read it as Markdown, or `.html` to a Markdown plop's to show it as a page.
+Add `.md` to an HTML plop's `url` to read it as Markdown, or `.html` to a Markdown plop's to show it as a page.
