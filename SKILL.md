@@ -1,7 +1,6 @@
 ---
 name: plop-upload
 description: Uploads a file to plop.so and returns a public link, or updates a file already there without changing its link. Use when the user wants to share, publish, host or get a link to a file such as an HTML mockup, report, screenshot, PDF or video, even if they don't mention plop. Also use to revise, list or delete earlier plops, and to set up a plop subdomain or custom domain.
-compatibility: Needs curl, jq and internet access.
 ---
 
 # Plop
