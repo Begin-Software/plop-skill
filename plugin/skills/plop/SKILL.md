@@ -1,6 +1,6 @@
 ---
 name: plop
-description: Puts a text file online at plop.so and returns a link, or changes a file already there without changing its link. Use when the user says "plop" or wants to share, publish, host or get a link to a page, report or other text file such as HTML, Markdown, SVG or CSV. Also use to list or delete the user's plops.
+description: Puts a text file online at plop.so and returns a link, or changes a file already there without changing its link. Use when the user says "plop" or wants to share, publish, host or get a link to a page, report or other text file such as HTML, Markdown or SVG. Also use to list or delete the user's plops.
 ---
 
 # plop
@@ -9,7 +9,7 @@ Anyone with the link can open a plop. If the file holds secrets or private data,
 
 ## Upload
 
-Call `upload_file` with the whole file as `content`. The extension in `filename` decides how the link opens, so use the right one.
+Call `upload_file` with the whole file as `content`. The extension in `filename` decides how the link opens. HTML, Markdown, SVG, JSON and TXT open in the browser. CSV and most code files download, so if the user wants people to read one, put it in an HTML page.
 
 Set `supporting` to `true` for a file that's only there for another one, like a stylesheet a page loads or the data behind a report. Use `false` for a file the user will open or share.
 
@@ -25,7 +25,7 @@ Do this whenever you revise a file you uploaded. Upload without `alias` only for
 
 ## Named links
 
-Only when the user asks for a readable link, set `alias` to `/path` for their plop.so address, or `example.com/path` for a domain they've already added to plop. If a plop is already at that name, this updates it. The response has two links. Give the user the named one.
+Only when the user asks for a readable link, set `alias` to `/path` for their plop.so address, or `example.com/path` for a domain they've already added to plop. If a plop is already at that name, this updates it. People could guess a name, so for anything private keep the random link. The response has two links. Give the user the named one.
 
 ## List and delete
 

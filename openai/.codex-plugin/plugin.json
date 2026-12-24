@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "plop",
     "shortDescription": "Put a page online, get a link",
-    "longDescription": "Ask for a page, a report or a chart, then say \"plop it\". You get a link that opens in any browser. Ask for a change and the same link shows the new version.\n\nIt works with text files: HTML, Markdown, SVG, CSV, JSON and code. Images, PDFs and videos have to be uploaded at plop.so.\n\nLinks are public but random, so nobody finds one unless you share it. You can also pick a readable name, list your files with their view counts, and delete them. You need a plop account, which you can make while connecting.",
+    "longDescription": "Ask for a page, a report or a chart, then say \"plop it\". You get a link that opens in any browser. Ask for a change and the same link shows the new version.\n\nIt works with text files. HTML, Markdown, SVG, JSON and plain text open in the browser, and others, like CSV, download. Images, PDFs and videos have to be uploaded at plop.so.\n\nLinks are public but random, so nobody finds one unless you share it. You can also pick a readable name, which people could guess. Ask to see your files with their view counts, or to delete one. You need a plop account, which you can make while connecting.",
     "developerName": "Cody Carse",
     "category": "Productivity",
     "capabilities": ["Upload text files", "Update a file at the same link", "List files", "Delete files"],
