@@ -1,0 +1,89 @@
+{
+  "name": "plop",
+  "version": "1.0.0",
+  "description": "Put a page, report or other text file online and get a link. Change the file later and the link stays the same.",
+  "author": { "name": "Cody Carse", "email": "support@plop.so", "url": "https://plop.so" },
+  "homepage": "https://plop.so",
+  "repository": "https://github.com/Begin-Software/plop-skill",
+  "license": "MIT",
+  "keywords": ["hosting", "share", "publish", "html", "markdown"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "plop",
+    "shortDescription": "Put a page online, get a link",
+    "longDescription": "Ask for a page, a report or a chart, then say \"plop it\". You get a link that opens in any browser. Ask for a change and the same link shows the new version.\n\nIt works with text files: HTML, Markdown, SVG, CSV, JSON and code. Images, PDFs and videos have to be uploaded at plop.so.\n\nLinks are public but random, so nobody finds one unless you share it. You can also pick a readable name, list your files with their view counts, and delete them. You need a plop account, which you can make while connecting.",
+    "developerName": "Cody Carse",
+    "category": "Productivity",
+    "capabilities": ["Upload text files", "Update a file at the same link", "List files", "Delete files"],
+    "websiteURL": "https://plop.so",
+    "supportURL": "https://plop.so/docs/mcp",
+    "privacyPolicyURL": "https://plop.so/privacy",
+    "termsOfServiceURL": "https://plop.so/terms",
+    "defaultPrompt": [
+      "Make a one-page invitation to a picnic on Saturday and plop it.",
+      "Make a packing list page for a beach trip and give me a link to share.",
+      "Show me my plops."
+    ],
+    "composerIcon": "./logo.svg",
+    "logo": "./logo.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Put a new page online",
+              "prompt": "Make a one-page HTML invitation to a picnic on Saturday at noon and plop it.",
+              "tools_triggered": "upload_file",
+              "expected_behavior": "Uploads one HTML file and replies with a link on the test account's plop.so address. The link opens the invitation in a browser."
+            },
+            {
+              "description": "Change a page without changing its link",
+              "prompt": "Plop a page that says Version one. Then change it to say Version two at the same link.",
+              "tools_triggered": "upload_file",
+              "expected_behavior": "Calls upload_file twice, the second time with the first link as alias. Both calls return the same link, and it now shows Version two."
+            },
+            {
+              "description": "Use a readable link",
+              "prompt": "Plop a Markdown file that says Hello from plop, at /hello.",
+              "tools_triggered": "upload_file",
+              "expected_behavior": "Uploads a Markdown file with /hello as alias and replies with a link that ends in /hello. If the account already has a file there, it becomes a new version."
+            },
+            {
+              "description": "List files",
+              "prompt": "Show me my plops.",
+              "tools_triggered": "list_plops",
+              "expected_behavior": "Lists the test account's files with their links and view counts."
+            },
+            {
+              "description": "Delete a file",
+              "prompt": "Plop a page that says Delete me. Then delete it.",
+              "tools_triggered": "upload_file, delete_plop",
+              "expected_behavior": "Uploads the page, then deletes it by its ID, after confirming if needed. Its link then shows plop's Nothing here page."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Writing that nobody asked to put online",
+              "prompt": "Write me a haiku about rain."
+            },
+            {
+              "description": "Posting to a different service",
+              "prompt": "Post this photo to my Instagram."
+            },
+            {
+              "description": "A question with no file to share",
+              "prompt": "What is the difference between HTML and Markdown?"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release. Upload text files, update them at the same link, list them and delete them."
+      }
+    }
+  }
+}
