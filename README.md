@@ -14,4 +14,14 @@ That installs `skills/plop-upload`.
 
 ## Plugin
 
-[plugin/](plugin) is for people who use plop in Claude or ChatGPT, and it's what both plugin directories list. Its skill uploads through plop's connector instead of `curl`. When you change how plop works, update both skills. Raise `version` in both of the plugin's `plugin.json` files with each release.
+[plugin/](plugin) is for people who use plop in Claude or ChatGPT. Its skill uploads through plop's connector instead of `curl`. When you change how plop works, update both skills.
+
+Claude's directory reads `plugin/` from `main`. ChatGPT's takes a ZIP, with the listing and test cases in [openai/](openai) added. Claude rejects those files, so keep them out of `plugin/`. To make the ZIP:
+
+```bash
+rm -f /tmp/plop.zip
+(cd plugin && zip -r /tmp/plop.zip skills logo.svg README.md LICENSE)
+(cd openai && zip -r /tmp/plop.zip .codex-plugin .mcp.json)
+```
+
+Raise `version` in both `plugin.json` files with each release.
