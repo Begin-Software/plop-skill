@@ -8,7 +8,7 @@
   "license": "MIT",
   "keywords": ["hosting", "share", "publish", "html", "markdown"],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "plop",
     "shortDescription": "Put a page online, get a link",

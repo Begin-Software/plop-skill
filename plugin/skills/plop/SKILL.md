@@ -39,6 +39,6 @@ plop blocks some things that work when you open the file locally, and the page s
 
 - Scripts, stylesheets and fonts from other sites, including CDNs and Google Fonts. Put scripts and CSS inline.
 - Fonts embedded as `data:` URLs. Use system fonts.
-- `fetch` to other sites, iframes of other sites, `eval` and web workers made from blobs.
+- Requests to other sites, iframes of other sites, scripts that run code from a string, and web workers made from blobs.
 
 Images, video and audio work from any `https:` or `data:` URL. Relative links to local files don't work, because each upload is a single file.

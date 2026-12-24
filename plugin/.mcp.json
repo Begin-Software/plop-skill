@@ -2,18 +2,7 @@
   "mcpServers": {
     "plop": {
       "type": "http",
-      "url": "https://mcp.plop.so/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://mcp.plop.so/authorize",
-            "tokenUrl": "https://mcp.plop.so/token",
-            "registrationUrl": "https://mcp.plop.so/register",
-            "client": { "mode": "dcr" }
-          }
-        }
-      }
+      "url": "https://mcp.plop.so/mcp"
     }
   }
 }
