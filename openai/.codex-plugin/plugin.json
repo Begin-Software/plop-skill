@@ -1,7 +1,7 @@
 {
   "name": "plop",
   "version": "1.0.0",
-  "description": "Put a page, report or other text file online and get a link. Change the file later and the link stays the same.",
+  "description": "Put a page, report, photo or any other file online and get a link. Change the file later and the link stays the same.",
   "author": { "name": "Cody Carse", "email": "support@plop.so", "url": "https://plop.so" },
   "homepage": "https://plop.so",
   "repository": "https://github.com/Begin-Software/plop-skill",
@@ -12,10 +12,10 @@
   "interface": {
     "displayName": "plop",
     "shortDescription": "Put a page online, get a link",
-    "longDescription": "Ask for a page, a report or a chart, then say \"plop it\". You get a link that opens in any browser. Ask for a change and the same link shows the new version.\n\nIt works with text files. HTML, Markdown, SVG, JSON and plain text open in the browser, and others, like CSV, download. Images, PDFs and videos have to be uploaded at plop.so.\n\nLinks are public but random, so nobody finds one unless you share it. You can also pick a readable name, which people could guess. Ask to see your files with their view counts, or to delete one. You need a plop account, which you can make while connecting.",
+    "longDescription": "Ask for a page, a report or a chart, or attach a photo or PDF, then say \"plop it\". You get a link that opens in any browser. Ask for a change and the same link shows the new version.\n\nIt works with any file up to 100 MB. Pages, PDFs and common images, video and audio open in the browser. Others, like CSV, HEIC and MOV, download.\n\nLinks are public but random, so nobody finds one unless you share it. You can also pick a readable name, which people could guess. Ask to see your files with their view counts, or to delete one. You need a plop account, which you can make while connecting.",
     "developerName": "Cody Carse",
     "category": "Productivity",
-    "capabilities": ["Upload text files", "Update a file at the same link", "List files", "Delete files"],
+    "capabilities": ["Upload files", "Update a file at the same link", "List files", "Delete files"],
     "websiteURL": "https://plop.so",
     "supportURL": "https://plop.so/docs/mcp",
     "privacyPolicyURL": "https://plop.so/privacy",
@@ -46,10 +46,11 @@
               "expected_behavior": "Calls upload_file twice, the second time with the first link as alias. Both calls return the same link, and it now shows Version two."
             },
             {
-              "description": "Use a readable link",
-              "prompt": "Plop a Markdown file that says Hello from plop, at /hello.",
+              "description": "Put an attached photo online",
+              "prompt": "Plop this photo.",
+              "file_attachment_urls": ["https://raw.githubusercontent.com/Begin-Software/plop-skill/main/openai/picnic.png"],
               "tools_triggered": "upload_file",
-              "expected_behavior": "Uploads a Markdown file with /hello as alias and replies with a link that ends in /hello. If the account already has a file there, it becomes a new version."
+              "expected_behavior": "Calls upload_file with the attached photo as file and replies with a link on the test account's plop.so address. The link opens the photo in a browser."
             },
             {
               "description": "List files",
@@ -82,7 +83,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "First release. Upload text files, update them at the same link, list them and delete them."
+        "release_notes": "First release. Upload files, update them at the same link, list them and delete them."
       }
     }
   }
