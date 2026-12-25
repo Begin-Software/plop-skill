@@ -63,9 +63,10 @@ Deleting a plop removes every version. Neither kind of delete can be undone, so 
 
 Plop blocks some things that work when you open the file locally, and the page shows no error:
 
-- Scripts, stylesheets and fonts from other sites, including CDNs and Google Fonts. Put scripts and CSS inline.
-- Fonts embedded as `data:` URLs. Use system fonts, or upload the font file to plop with `supporting=true` and load it with `url(/ID.woff2)`, where ID is the end of its URL.
-- `fetch` to other sites, iframes of other sites, `eval` and web workers made from blobs.
+- Scripts, stylesheets and fonts from most other sites. These work: cdnjs, jsDelivr, unpkg, `cdn.tailwindcss.com`, `code.jquery.com`, `cdn.plot.ly` and Google Fonts. Put anything else inline.
+- `fetch` to other sites, even the ones above. Put data inline. Plotly maps stay blank, because Plotly fetches the map shapes itself.
+- `eval`, which Alpine and Vue need for templates written in the page. Vega needs it too, unless you pass `{ast: true}` to `vegaEmbed`.
+- Iframes of other sites and web workers made from blobs.
 
 After uploading, open the page in a browser if you can, since these only fail once it's on plop.
 
