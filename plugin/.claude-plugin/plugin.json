@@ -1,0 +1,16 @@
+{
+  "name": "plop",
+  "displayName": "plop",
+  "version": "1.0.0",
+  "description": "Put a page, report, photo or any other file online and get a link. Change the file later and the link stays the same.",
+  "author": { "name": "Cody Carse", "email": "support@plop.so", "url": "https://plop.so" },
+  "homepage": "https://plop.so",
+  "repository": "https://github.com/Begin-Software/plop-skill",
+  "license": "MIT",
+  "keywords": ["hosting", "share", "publish", "html", "markdown"],
+  "icon": "./logo.svg",
+  "documentationUrl": "https://plop.so/docs/mcp",
+  "supportUrl": "https://plop.so/docs/mcp",
+  "privacyPolicyUrl": "https://plop.so/privacy",
+  "termsOfServiceUrl": "https://plop.so/terms"
+}
