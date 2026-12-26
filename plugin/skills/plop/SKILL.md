@@ -43,8 +43,9 @@ Only when the user asks for a readable link, set `alias` to `/path` for their pl
 
 plop blocks some things that work when you open the file locally, and the page shows no error:
 
-- Scripts, stylesheets and fonts from other sites, including CDNs and Google Fonts. Put scripts and CSS inline.
-- Fonts embedded as `data:` URLs. Use system fonts.
-- Requests to other sites, iframes of other sites, scripts that run code from a string, and web workers made from blobs.
+- Scripts, stylesheets and fonts from most other sites. These work: cdnjs, jsDelivr, unpkg, `cdn.tailwindcss.com`, `code.jquery.com`, `cdn.plot.ly` and Google Fonts. Put anything else inline.
+- Requests to other sites, even the ones above. Put data inline. Plotly maps stay blank, because Plotly fetches the map shapes itself.
+- Scripts that run code from a string, which Alpine and Vue need for templates written in the page. Vega needs it too, unless you pass `{ast: true}` to `vegaEmbed`.
+- Iframes of other sites and web workers made from blobs.
 
 Images, video and audio work from any `https:` or `data:` URL. Relative links to local files don't work, because each upload is a single file. Upload an image first, with `supporting` set to `true`, and use its link in the page.
