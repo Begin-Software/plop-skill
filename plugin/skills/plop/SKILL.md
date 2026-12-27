@@ -21,7 +21,9 @@ Set `supporting` to `true` for a file that's only there for another one, like an
 
 Give the user the file's link from the response. It never changes.
 
-If you can't reach the upload link, the app is blocking plop.so. Send a text file as `content` instead. For anything else, tell the user they can upload it themselves at https://plop.so/plops. On a paid Claude plan, they or their admin can also add plop.so under Settings > Capabilities > Allowed websites.
+If you can't send the file, because the app blocks plop.so or the file isn't on your disk, send short text as `content` instead. For anything else, give the user the upload link. It opens a page where they choose the file and get its public link. If you made the file, give them that too, so they have it to choose. Tell them the upload link works for 20 minutes. If you need the public link afterwards, call `list_plops` with `include_supporting`. The newest upload is first, under the name of the file they chose. Don't redraw or rebuild the file so that you can send it as text.
+
+In a Claude chat, the user can skip that page next time. On a paid plan, they or their admin add plop.so under Settings > Capabilities > Allowed websites.
 
 ## Update
 
